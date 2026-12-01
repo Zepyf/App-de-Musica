@@ -8,5 +8,6 @@ import kotlinx.parcelize.Parcelize
 data class Artist(
     @get:Exclude val id: String = "",
     val nombre: String = "",
-    val url_fotoartista: String? = null
+    val url_fotoartista: String? = null,
+    val favorito: Boolean = false
 ) : Parcelable

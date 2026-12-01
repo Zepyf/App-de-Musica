@@ -1,13 +1,37 @@
-<resources xmlns:tools="http://schemas.android.com/tools">
-    <!-- Base application theme. -->
-    <style name="Base.Theme.ZepyfyV2" parent="Theme.Material3.DayNight.NoActionBar">
-        <!-- Customize your light theme here. -->
-        <!-- <item name="colorPrimary">@color/my_light_primary</item> -->
+<resources>
+    <!--
+        Tema de la app. Zepyfy es siempre oscura, así que el tema base es el mismo
+        con el sistema en modo claro o en modo oscuro (ver values-night/themes.xml).
+    -->
+    <style name="Base.Theme.ZepyfyV2" parent="Theme.Material3.Dark.NoActionBar">
+        <!-- Acento -->
+        <item name="colorPrimary">@color/zepyfy_accent</item>
+        <item name="colorOnPrimary">@color/zepyfy_background</item>
+        <item name="colorSecondary">@color/zepyfy_accent_dark</item>
+        <item name="colorOnSecondary">@color/white</item>
+        <!-- Fondos por capas: base, hojas inferiores, menús y diálogos -->
+        <item name="android:colorBackground">@color/zepyfy_background</item>
+        <item name="android:windowBackground">@color/zepyfy_background</item>
+        <item name="colorSurface">@color/zepyfy_background</item>
+        <item name="colorSurfaceContainerLow">@color/zepyfy_surface</item>
+        <item name="colorSurfaceContainer">@color/zepyfy_surface_elevated</item>
+        <item name="colorSurfaceContainerHigh">@color/zepyfy_surface_elevated</item>
+        <item name="colorOnBackground">@color/zepyfy_text_primary</item>
+        <item name="colorOnSurface">@color/zepyfy_text_primary</item>
+        <item name="colorOnSurfaceVariant">@color/zepyfy_text_secondary</item>
+        <item name="colorOutlineVariant">@color/zepyfy_separator</item>
+        <!-- Texto -->
+        <item name="android:textColorPrimary">@color/zepyfy_text_primary</item>
+        <item name="android:textColorSecondary">@color/zepyfy_text_secondary</item>
+        <!-- Barra de estado -->
+        <item name="android:statusBarColor">@color/zepyfy_background</item>
+        <!-- Iconos de las barras superiores (atrás, acciones) en el color de acento -->
+        <item name="colorControlNormal">@color/zepyfy_accent</item>
     </style>
 
     <style name="Theme.ZepyfyV2" parent="Base.Theme.ZepyfyV2" />
 
-    <!-- Hoja inferior de la cola: fondo oscuro de la app en modo claro y oscuro -->
+    <!-- Hoja inferior de la cola -->
     <style name="ZepyfyBottomSheetDialog" parent="ThemeOverlay.Material3.BottomSheetDialog">
         <item name="bottomSheetStyle">@style/ZepyfyBottomSheet</item>
     </style>

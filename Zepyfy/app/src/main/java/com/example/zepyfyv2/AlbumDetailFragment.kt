@@ -21,6 +21,7 @@ import androidx.recyclerview.widget.RecyclerView
 import com.bumptech.glide.Glide
 import com.example.zepyfyv2.adapters.SongAdapter
 import com.example.zepyfyv2.data.Album
+import com.example.zepyfyv2.data.FavoritesRepository
 import com.example.zepyfyv2.data.MusicCatalog
 import com.example.zepyfyv2.data.Playlist
 import com.example.zepyfyv2.data.PlaylistRepository
@@ -37,6 +38,8 @@ class AlbumDetailFragment : Fragment() {
     private var addToPlaylistMenuItem: MenuItem? = null
     private var playNextMenuItem: MenuItem? = null
     private var downloadMenuItem: MenuItem? = null
+    private var favoriteMenuItem: MenuItem? = null
+    private var isFavorite = false
     private var songList = listOf<Song>()
     private var listener: SongsFragment.OnSongInteractionListener? = null
 
@@ -74,6 +77,11 @@ class AlbumDetailFragment : Fragment() {
             songAdapter.updateSongs(songList)
         }
         collectWhileStarted(MusicCatalog.playlists) { allPlaylists = it }
+        // El corazón sigue al catálogo: refleja el cambio aunque se haga desde otro dispositivo
+        collectWhileStarted(MusicCatalog.albums) { albums ->
+            isFavorite = albums.firstOrNull { it.id == albumId }?.favorito ?: false
+            context?.let { FavoriteMenu.render(it, favoriteMenuItem, isFavorite) }
+        }
         collectWhileStarted(OfflineDownloads.markedKeys(requireContext())) {
             context?.let { ctx ->
                 OfflineMenu.render(ctx, downloadMenuItem, OfflineDownloads.albumKey(albumId))
@@ -91,6 +99,8 @@ class AlbumDetailFragment : Fragment() {
                 // Los álbumes se pueden guardar para escuchar sin conexión
                 downloadMenuItem = menu.findItem(R.id.action_toggle_download)?.apply { isVisible = true }
                 OfflineMenu.render(requireContext(), downloadMenuItem, OfflineDownloads.albumKey(args.album.id))
+                favoriteMenuItem = menu.findItem(R.id.action_toggle_favorite)?.apply { isVisible = true }
+                FavoriteMenu.render(requireContext(), favoriteMenuItem, isFavorite)
             }
 
             override fun onMenuItemSelected(menuItem: MenuItem): Boolean {
@@ -98,6 +108,10 @@ class AlbumDetailFragment : Fragment() {
                     R.id.action_play_next -> {
                         (activity as? MainActivity)?.playNext(songAdapter.getSelectedSongs())
                         songAdapter.clearSelection()
+                        true
+                    }
+                    R.id.action_toggle_favorite -> {
+                        toggleFavorite()
                         true
                     }
                     R.id.action_toggle_download -> {
@@ -114,6 +128,13 @@ class AlbumDetailFragment : Fragment() {
         }, viewLifecycleOwner, Lifecycle.State.RESUMED)
     }
 
+
+    private fun toggleFavorite() {
+        val appContext = requireContext().applicationContext
+        FavoritesRepository.setAlbumFavorite(args.album.id, !isFavorite) {
+            Toast.makeText(appContext, appContext.getString(R.string.error_updating_favorite), Toast.LENGTH_SHORT).show()
+        }
+    }
 
     private fun setupToolbar(view: View) {
         val toolbar: Toolbar = view.findViewById(R.id.toolbar)
@@ -139,6 +160,7 @@ class AlbumDetailFragment : Fragment() {
                 addToPlaylistMenuItem?.isVisible = isInSelectionMode
                 playNextMenuItem?.isVisible = isInSelectionMode
                 downloadMenuItem?.isVisible = !isInSelectionMode
+                favoriteMenuItem?.isVisible = !isInSelectionMode
             }
         )
         songsRecyclerView.layoutManager = LinearLayoutManager(context)

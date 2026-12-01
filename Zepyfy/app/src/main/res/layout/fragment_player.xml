@@ -7,24 +7,24 @@
     android:background="@color/zepyfy_background"
     tools:context=".PlayerFragment">
 
-    <!-- Barra Superior -->
+    <!-- Tirador superior: cierra el reproductor -->
     <ImageView
         android:id="@+id/backButton"
         android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:padding="12dp"
-        android:src="@drawable/ic_chevron_indicator"
+        android:layout_height="48dp"
+        android:contentDescription="@string/action_close_player"
+        android:scaleType="center"
+        android:src="@drawable/ic_grabber"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toTopOf="parent"
-        app:tint="@color/zepyfy_accent" />
+        app:layout_constraintTop_toTopOf="parent" />
 
     <!-- Ver la cola de reproducción (encima de la barra de cerrar) -->
     <ImageView
         android:id="@+id/queueButton"
         android:layout_width="48dp"
         android:layout_height="48dp"
-        android:layout_marginEnd="8dp"
+        android:layout_marginEnd="12dp"
         android:background="?attr/selectableItemBackgroundBorderless"
         android:contentDescription="@string/queue_title"
         android:padding="12dp"
@@ -35,17 +35,20 @@
         app:tint="@color/zepyfy_accent" />
 
     <!-- Portada -->
-    <ImageView
+    <com.google.android.material.imageview.ShapeableImageView
         android:id="@+id/playerCoverImageView"
         android:layout_width="0dp"
         android:layout_height="0dp"
         android:layout_marginStart="32dp"
-        android:layout_marginTop="16dp"
+        android:layout_marginTop="8dp"
         android:layout_marginEnd="32dp"
+        android:contentDescription="@string/album_cover"
+        android:scaleType="centerCrop"
         app:layout_constraintDimensionRatio="1:1"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toBottomOf="@id/backButton"
+        app:shapeAppearanceOverlay="@style/ShapeAppearance.Zepyfy.Cover.Large"
         tools:srcCompat="@tools:sample/avatars" />
 
     <!-- Info Canción -->
@@ -56,10 +59,8 @@
         android:layout_marginTop="24dp"
         android:ellipsize="end"
         android:maxLines="2"
-        android:textAlignment="center"
-        android:textColor="@color/white"
-        android:textSize="24sp" 
-        android:textStyle="bold"
+        android:textAlignment="viewStart"
+        android:textAppearance="@style/TextAppearance.Zepyfy.Title2"
         app:layout_constraintEnd_toEndOf="@id/playerCoverImageView"
         app:layout_constraintStart_toStartOf="@id/playerCoverImageView"
         app:layout_constraintTop_toBottomOf="@id/playerCoverImageView"
@@ -69,36 +70,39 @@
         android:id="@+id/playerArtistName"
         android:layout_width="0dp"
         android:layout_height="wrap_content"
-        android:layout_marginTop="4dp"
+        android:layout_marginTop="2dp"
         android:ellipsize="end"
         android:maxLines="2"
-        android:textAlignment="center"
-        android:textColor="@color/zepyfy_light_gray"
-        android:textSize="16sp"
+        android:textAlignment="viewStart"
+        android:textAppearance="@style/TextAppearance.Zepyfy.Body"
+        android:textColor="@color/zepyfy_text_secondary"
         app:layout_constraintEnd_toEndOf="@id/playerCoverImageView"
         app:layout_constraintStart_toStartOf="@id/playerCoverImageView"
         app:layout_constraintTop_toBottomOf="@id/playerSongTitle"
         tools:text="Nombre del Artista o Grupo Con Varios Nombres" />
 
-    <!-- Controles de Reproducción -->
+    <!-- Barra de progreso: ocupa el mismo ancho que la portada -->
     <SeekBar
         android:id="@+id/playerSeekBar"
         android:layout_width="0dp"
         android:layout_height="wrap_content"
-        android:layout_marginTop="24dp"
+        android:layout_marginStart="16dp"
+        android:layout_marginTop="16dp"
+        android:layout_marginEnd="16dp"
+        android:progressBackgroundTint="@color/zepyfy_text_secondary"
         android:progressTint="@color/zepyfy_accent"
         android:thumbTint="@color/zepyfy_accent"
-        app:layout_constraintEnd_toEndOf="@id/playerCoverImageView"
-        app:layout_constraintStart_toStartOf="@id/playerCoverImageView"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toBottomOf="@id/playerArtistName" />
 
     <TextView
         android:id="@+id/playerCurrentTime"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
-        android:textColor="@color/zepyfy_light_gray"
-        android:textSize="12sp"
-        app:layout_constraintStart_toStartOf="@id/playerSeekBar"
+        android:fontFeatureSettings="tnum"
+        android:textAppearance="@style/TextAppearance.Zepyfy.Caption"
+        app:layout_constraintStart_toStartOf="@id/playerCoverImageView"
         app:layout_constraintTop_toBottomOf="@id/playerSeekBar"
         tools:text="01:23" />
 
@@ -106,19 +110,21 @@
         android:id="@+id/playerTotalTime"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
-        android:textColor="@color/zepyfy_light_gray"
-        android:textSize="12sp"
-        app:layout_constraintEnd_toEndOf="@id/playerSeekBar"
+        android:fontFeatureSettings="tnum"
+        android:textAppearance="@style/TextAppearance.Zepyfy.Caption"
+        app:layout_constraintEnd_toEndOf="@id/playerCoverImageView"
         app:layout_constraintTop_toBottomOf="@id/playerSeekBar"
         tools:text="03:45" />
 
+    <!-- Controles de reproducción -->
     <ImageButton
         android:id="@+id/playerAddToPlaylistButton"
-        android:layout_width="45dp"
-        android:layout_height="42dp"
-        android:layout_marginStart="16dp"
+        android:layout_width="48dp"
+        android:layout_height="48dp"
+        android:layout_marginStart="24dp"
         android:background="?attr/selectableItemBackgroundBorderless"
-        android:padding="8dp"
+        android:contentDescription="@string/dialog_add_to_playlist"
+        android:padding="10dp"
         android:scaleType="fitCenter"
         android:src="@drawable/ic_add_to_playlist"
         app:layout_constraintBottom_toBottomOf="@+id/playerPlayPauseButton"
@@ -131,12 +137,15 @@
         android:layout_width="56dp"
         android:layout_height="56dp"
         android:background="?attr/selectableItemBackgroundBorderless"
+        android:contentDescription="@string/action_previous"
+        android:padding="8dp"
         android:scaleType="fitCenter"
-        android:src="@android:drawable/ic_media_previous"
-        app:layout_constraintStart_toEndOf="@+id/playerAddToPlaylistButton"
+        android:src="@drawable/ic_skip_previous"
+        app:layout_constraintBottom_toBottomOf="@+id/playerPlayPauseButton"
         app:layout_constraintEnd_toStartOf="@+id/playerPlayPauseButton"
+        app:layout_constraintStart_toEndOf="@+id/playerAddToPlaylistButton"
         app:layout_constraintTop_toTopOf="@+id/playerPlayPauseButton"
-        app:layout_constraintBottom_toBottomOf="@+id/playerPlayPauseButton" />
+        app:tint="@color/zepyfy_text_primary" />
 
     <ImageButton
         android:id="@+id/playerPlayPauseButton"
@@ -144,32 +153,38 @@
         android:layout_height="72dp"
         android:layout_marginTop="16dp"
         android:background="@drawable/bg_player_control_button"
+        android:contentDescription="@string/action_play_pause"
         android:padding="16dp"
         android:scaleType="fitCenter"
         android:src="@drawable/ic_play_arrow"
-        app:tint="@color/zepyfy_background"
-        app:layout_constraintTop_toBottomOf="@+id/playerCurrentTime"
+        app:layout_constraintEnd_toStartOf="@+id/playerNextButton"
         app:layout_constraintStart_toEndOf="@+id/playerPreviousButton"
-        app:layout_constraintEnd_toStartOf="@+id/playerNextButton" />
+        app:layout_constraintTop_toBottomOf="@+id/playerCurrentTime"
+        app:tint="@color/zepyfy_background" />
 
     <ImageButton
         android:id="@+id/playerNextButton"
         android:layout_width="56dp"
         android:layout_height="56dp"
         android:background="?attr/selectableItemBackgroundBorderless"
+        android:contentDescription="@string/action_next"
+        android:padding="8dp"
         android:scaleType="fitCenter"
-        android:src="@android:drawable/ic_media_next"
-        app:layout_constraintStart_toEndOf="@+id/playerPlayPauseButton"
+        android:src="@drawable/ic_skip_next"
+        app:layout_constraintBottom_toBottomOf="@+id/playerPlayPauseButton"
         app:layout_constraintEnd_toStartOf="@+id/playerRepeatButton"
+        app:layout_constraintStart_toEndOf="@+id/playerPlayPauseButton"
         app:layout_constraintTop_toTopOf="@+id/playerPlayPauseButton"
-        app:layout_constraintBottom_toBottomOf="@+id/playerPlayPauseButton" />
+        app:tint="@color/zepyfy_text_primary" />
 
-    <!-- Botones Inferiores -->
     <ImageButton
         android:id="@+id/playerRepeatButton"
-        android:layout_width="43dp"
-        android:layout_height="46dp"
+        android:layout_width="48dp"
+        android:layout_height="48dp"
+        android:layout_marginEnd="24dp"
         android:background="?attr/selectableItemBackgroundBorderless"
+        android:contentDescription="@string/action_repeat_mode"
+        android:padding="10dp"
         android:scaleType="fitCenter"
         android:src="@drawable/ic_repeat_all"
         app:layout_constraintBottom_toBottomOf="@+id/playerPlayPauseButton"
@@ -177,6 +192,7 @@
         app:layout_constraintStart_toEndOf="@+id/playerNextButton"
         app:layout_constraintTop_toTopOf="@+id/playerPlayPauseButton" />
 
+    <!-- Accesos al álbum, al artista y a la letra -->
     <LinearLayout
         android:id="@+id/bottomButtonsContainer"
         android:layout_width="0dp"
@@ -190,35 +206,40 @@
         <LinearLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
+            android:baselineAligned="false"
             android:orientation="horizontal">
 
             <!-- Botón de Álbum -->
             <androidx.constraintlayout.widget.ConstraintLayout
                 android:id="@+id/albumRedirect"
                 android:layout_width="0dp"
-                android:layout_height="wrap_content"
+                android:layout_height="match_parent"
                 android:layout_weight="1"
-                android:background="@color/zepyfy_surface"
+                android:background="@drawable/bg_surface_rounded"
+                android:minHeight="56dp"
                 android:padding="8dp">
 
-                <ImageView
+                <com.google.android.material.imageview.ShapeableImageView
                     android:id="@+id/albumRedirectImage"
                     android:layout_width="40dp"
                     android:layout_height="40dp"
+                    android:scaleType="centerCrop"
+                    app:layout_constraintBottom_toBottomOf="parent"
                     app:layout_constraintStart_toStartOf="parent"
                     app:layout_constraintTop_toTopOf="parent"
-                    app:layout_constraintBottom_toBottomOf="parent"
+                    app:shapeAppearanceOverlay="@style/ShapeAppearance.Zepyfy.Cover.Small"
                     tools:srcCompat="@tools:sample/avatars" />
 
                 <TextView
                     android:id="@+id/albumRedirectText"
                     android:layout_width="0dp"
                     android:layout_height="wrap_content"
-                    android:layout_marginStart="8dp"
+                    android:layout_marginStart="10dp"
                     android:ellipsize="end"
-                    android:gravity="center"
                     android:maxLines="2"
-                    android:textColor="@color/white"
+                    android:textAlignment="viewStart"
+                    android:textAppearance="@style/TextAppearance.Zepyfy.Subheadline"
+                    android:textColor="@color/zepyfy_text_primary"
                     app:layout_constraintBottom_toBottomOf="parent"
                     app:layout_constraintEnd_toEndOf="parent"
                     app:layout_constraintStart_toEndOf="@+id/albumRedirectImage"
@@ -231,35 +252,39 @@
             <androidx.constraintlayout.widget.ConstraintLayout
                 android:id="@+id/artistRedirect"
                 android:layout_width="0dp"
-                android:layout_height="wrap_content"
+                android:layout_height="match_parent"
                 android:layout_marginStart="8dp"
                 android:layout_weight="1"
-                android:background="@color/zepyfy_surface"
+                android:background="@drawable/bg_surface_rounded"
+                android:minHeight="56dp"
                 android:padding="8dp">
+
+                <com.google.android.material.imageview.ShapeableImageView
+                    android:id="@+id/artistRedirectImage"
+                    android:layout_width="40dp"
+                    android:layout_height="40dp"
+                    android:scaleType="centerCrop"
+                    app:layout_constraintBottom_toBottomOf="parent"
+                    app:layout_constraintStart_toStartOf="parent"
+                    app:layout_constraintTop_toTopOf="parent"
+                    app:shapeAppearanceOverlay="@style/ShapeAppearance.Zepyfy.Circle"
+                    tools:srcCompat="@tools:sample/avatars" />
 
                 <TextView
                     android:id="@+id/artistRedirectText"
                     android:layout_width="0dp"
                     android:layout_height="wrap_content"
-                    android:layout_marginEnd="8dp"
+                    android:layout_marginStart="10dp"
                     android:ellipsize="end"
-                    android:gravity="center"
                     android:maxLines="2"
-                    android:textColor="@color/white"
+                    android:textAlignment="viewStart"
+                    android:textAppearance="@style/TextAppearance.Zepyfy.Subheadline"
+                    android:textColor="@color/zepyfy_text_primary"
                     app:layout_constraintBottom_toBottomOf="parent"
-                    app:layout_constraintEnd_toStartOf="@+id/artistRedirectImage"
-                    app:layout_constraintStart_toStartOf="parent"
+                    app:layout_constraintEnd_toEndOf="parent"
+                    app:layout_constraintStart_toEndOf="@+id/artistRedirectImage"
                     app:layout_constraintTop_toTopOf="parent"
                     tools:text="Nombre del Artista" />
-
-                <ImageView
-                    android:id="@+id/artistRedirectImage"
-                    android:layout_width="40dp"
-                    android:layout_height="40dp"
-                    app:layout_constraintEnd_toEndOf="parent"
-                    app:layout_constraintTop_toTopOf="parent"
-                    app:layout_constraintBottom_toBottomOf="parent"
-                    tools:srcCompat="@tools:sample/avatars" />
 
             </androidx.constraintlayout.widget.ConstraintLayout>
 
@@ -270,11 +295,12 @@
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:layout_marginTop="8dp"
-            android:background="@color/zepyfy_surface"
+            android:background="@drawable/bg_surface_rounded"
             android:gravity="center"
-            android:padding="12dp"
+            android:minHeight="48dp"
             android:text="@string/lyrics_title"
-            android:textColor="@color/white" />
+            android:textAppearance="@style/TextAppearance.Zepyfy.Headline"
+            android:textColor="@color/zepyfy_accent" />
 
     </LinearLayout>
 

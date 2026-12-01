@@ -1,6 +1,9 @@
 <resources>
     <string name="app_name">Zepyfy</string>
 
+    <!-- Pantalla principal -->
+    <string name="title_library">Biblioteca</string>
+
     <!-- Pestañas -->
     <string name="tab_songs">Canciones</string>
     <string name="tab_artists">Artistas</string>
@@ -15,9 +18,18 @@
     <string name="hint_search">Buscar…</string>
     <string name="hint_playlist_name">Nombre de la playlist</string>
     <string name="dialog_create_playlist_title">Crear nueva playlist</string>
-    <string name="filter_albums">ÁLBUMES</string>
-    <string name="filter_singles">SENCILLOS</string>
-    <string name="filter_artists_with_photo">Solo artistas con foto</string>
+    <string name="filter_albums">Álbumes</string>
+    <string name="filter_singles">Sencillos</string>
+    <string name="filter_with_photo">Con foto</string>
+    <string name="filter_without_photo">Sin foto</string>
+    <string name="filter_favorites">Favoritos</string>
+
+    <!-- Favoritos -->
+    <string name="action_add_favorite">Añadir a favoritos</string>
+    <string name="action_remove_favorite">Quitar de favoritos</string>
+    <string name="favorites_empty_albums">Todavía no tienes álbumes favoritos.\nAbre un álbum y toca el corazón para añadirlo.</string>
+    <string name="favorites_empty_artists">Todavía no tienes artistas favoritos.\nAbre un artista y toca el corazón para añadirlo.</string>
+    <string name="error_updating_favorite">No se pudo actualizar el favorito</string>
     <string name="title_add_songs_to">Añadir a %s</string>
 
     <!-- Diálogos -->
@@ -89,6 +101,13 @@
 
     <!-- Cola de reproducción -->
     <string name="action_play_next">Reproducir a continuación</string>
+    <string name="action_previous">Canción anterior</string>
+    <string name="action_play_pause">Reproducir o pausar</string>
+    <string name="action_next">Canción siguiente</string>
+    <string name="action_repeat_mode">Modo de repetición</string>
+    <string name="action_close_player">Cerrar el reproductor</string>
+    <string name="album_cover">Portada del álbum</string>
+    <string name="artist_photo">Foto del artista</string>
     <plurals name="play_next_added">
         <item quantity="one">%d canción sonará a continuación</item>
         <item quantity="other">%d canciones sonarán a continuación</item>

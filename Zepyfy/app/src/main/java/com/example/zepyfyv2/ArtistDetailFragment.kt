@@ -24,6 +24,7 @@ import androidx.recyclerview.widget.RecyclerView
 import com.bumptech.glide.Glide
 import com.example.zepyfyv2.adapters.SongAdapter
 import com.example.zepyfyv2.data.Artist
+import com.example.zepyfyv2.data.FavoritesRepository
 import com.example.zepyfyv2.data.MusicCatalog
 import com.example.zepyfyv2.data.Playlist
 import com.example.zepyfyv2.data.PlaylistRepository
@@ -43,6 +44,8 @@ class ArtistDetailFragment : Fragment() {
     private var allPlaylists = listOf<Playlist>()
     private var addToPlaylistMenuItem: MenuItem? = null
     private var playNextMenuItem: MenuItem? = null
+    private var favoriteMenuItem: MenuItem? = null
+    private var isFavorite = false
     private lateinit var artistImageView: ImageView
     private var currentArtist: Artist? = null
     private var songList = listOf<Song>()
@@ -92,6 +95,11 @@ class ArtistDetailFragment : Fragment() {
             songAdapter.updateSongs(songList)
         }
         collectWhileStarted(MusicCatalog.playlists) { allPlaylists = it }
+        // El corazón sigue al catálogo: refleja el cambio aunque se haga desde otro dispositivo
+        collectWhileStarted(MusicCatalog.artists) { artists ->
+            isFavorite = artists.firstOrNull { it.id == artistId }?.favorito ?: false
+            context?.let { FavoriteMenu.render(it, favoriteMenuItem, isFavorite) }
+        }
     }
     
     /** Menú de la barra. Con MenuProvider se quita solo al destruirse la vista. */
@@ -101,6 +109,8 @@ class ArtistDetailFragment : Fragment() {
                 menuInflater.inflate(R.menu.main_menu, menu)
                 addToPlaylistMenuItem = menu.findItem(R.id.action_add_to_playlist)
                 playNextMenuItem = menu.findItem(R.id.action_play_next)
+                favoriteMenuItem = menu.findItem(R.id.action_toggle_favorite)?.apply { isVisible = true }
+                FavoriteMenu.render(requireContext(), favoriteMenuItem, isFavorite)
             }
 
             override fun onMenuItemSelected(menuItem: MenuItem): Boolean {
@@ -114,12 +124,23 @@ class ArtistDetailFragment : Fragment() {
                         showPlaylistsDialog()
                         true
                     }
+                    R.id.action_toggle_favorite -> {
+                        toggleFavorite()
+                        true
+                    }
                     else -> false
                 }
             }
         }, viewLifecycleOwner, Lifecycle.State.RESUMED)
     }
 
+
+    private fun toggleFavorite() {
+        val appContext = requireContext().applicationContext
+        FavoritesRepository.setArtistFavorite(args.artist.id, !isFavorite) {
+            Toast.makeText(appContext, appContext.getString(R.string.error_updating_favorite), Toast.LENGTH_SHORT).show()
+        }
+    }
 
     private fun setupToolbar(view: View) {
         val toolbar: Toolbar = view.findViewById(R.id.toolbar)
@@ -144,6 +165,7 @@ class ArtistDetailFragment : Fragment() {
             onSelectionChanged = { isInSelectionMode, _ ->
                 addToPlaylistMenuItem?.isVisible = isInSelectionMode
                 playNextMenuItem?.isVisible = isInSelectionMode
+                favoriteMenuItem?.isVisible = !isInSelectionMode
             }
         )
         songsRecyclerView.layoutManager = LinearLayoutManager(context)

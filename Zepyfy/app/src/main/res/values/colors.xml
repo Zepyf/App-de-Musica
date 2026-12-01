@@ -2,12 +2,27 @@
 <resources>
     <color name="white">#FFFFFFFF</color>
 
-    <!-- Zepyfy Palette -->
-    <color name="zepyfy_background">#121212</color>
+    <!--
+        Paleta de Zepyfy. Sigue el esquema de colores semánticos de las
+        Human Interface Guidelines de Apple (modo oscuro): fondos por capas,
+        etiquetas por jerarquía y un único color de acento.
+    -->
+
+    <!-- Fondos: base → superficie (tarjetas, campos) → superficie elevada (menús, diálogos) -->
+    <color name="zepyfy_background">#0B0B0C</color>
+    <color name="zepyfy_surface">#1C1C1E</color>
+    <color name="zepyfy_surface_elevated">#2C2C2E</color>
+
+    <!-- Texto: principal y secundario -->
     <color name="zepyfy_text_primary">#FFFFFF</color>
-    <color name="zepyfy_text_secondary">#B3FFFFFF</color>
+    <color name="zepyfy_text_secondary">#99EBEBF5</color>
+
+    <!-- Detalles: líneas separadoras, tirador del reproductor y segmento seleccionado -->
+    <color name="zepyfy_separator">#38383A</color>
+    <color name="zepyfy_grabber">#5A5A5E</color>
+    <color name="zepyfy_segment_selected">#636366</color>
+
+    <!-- Acento de la marca: solo para elementos interactivos y el estado actual -->
     <color name="zepyfy_accent">#00A5BB</color>
     <color name="zepyfy_accent_dark">#00838F</color>
-    <color name="zepyfy_light_gray">#AFAFAF</color>
-    <color name="zepyfy_surface">#2A2A2A</color>
 </resources>

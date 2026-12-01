@@ -1,0 +1,113 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+
+    <!--
+        Escala tipográfica. Usa los tamaños de los estilos de texto de las Human
+        Interface Guidelines de Apple (Large Title 34, Title 2 22, Body 17...),
+        con la fuente del sistema y en sp para respetar el tamaño de letra del usuario.
+    -->
+    <style name="TextAppearance.Zepyfy" parent="TextAppearance.AppCompat">
+        <item name="android:fontFamily">sans-serif</item>
+        <item name="android:textColor">@color/zepyfy_text_primary</item>
+        <item name="android:textAllCaps">false</item>
+        <item name="android:letterSpacing">0</item>
+    </style>
+
+    <!-- Título de pantalla principal -->
+    <style name="TextAppearance.Zepyfy.LargeTitle">
+        <item name="android:textSize">34sp</item>
+        <item name="android:textStyle">bold</item>
+        <item name="android:letterSpacing">-0.01</item>
+    </style>
+
+    <!-- Título de un álbum, artista o playlist -->
+    <style name="TextAppearance.Zepyfy.Title2">
+        <item name="android:textSize">22sp</item>
+        <item name="android:textStyle">bold</item>
+    </style>
+
+    <!-- Título de una hoja o sección -->
+    <style name="TextAppearance.Zepyfy.Title3">
+        <item name="android:textSize">20sp</item>
+        <item name="android:textStyle">bold</item>
+    </style>
+
+    <!-- Título de barra superior y botones -->
+    <style name="TextAppearance.Zepyfy.Headline">
+        <item name="android:textSize">17sp</item>
+        <item name="android:fontFamily">sans-serif-medium</item>
+    </style>
+
+    <!-- Texto normal: títulos de canciones, campos de texto -->
+    <style name="TextAppearance.Zepyfy.Body">
+        <item name="android:textSize">17sp</item>
+    </style>
+
+    <!-- Títulos de las cuadrículas -->
+    <style name="TextAppearance.Zepyfy.Callout">
+        <item name="android:textSize">16sp</item>
+    </style>
+
+    <!-- Texto de apoyo: artista de una canción -->
+    <style name="TextAppearance.Zepyfy.Subheadline">
+        <item name="android:textSize">15sp</item>
+        <item name="android:textColor">@color/zepyfy_text_secondary</item>
+    </style>
+
+    <!-- Notas y duraciones -->
+    <style name="TextAppearance.Zepyfy.Footnote">
+        <item name="android:textSize">13sp</item>
+        <item name="android:textColor">@color/zepyfy_text_secondary</item>
+    </style>
+
+    <!-- Tiempos del reproductor -->
+    <style name="TextAppearance.Zepyfy.Caption">
+        <item name="android:textSize">12sp</item>
+        <item name="android:textColor">@color/zepyfy_text_secondary</item>
+    </style>
+
+    <!-- Pestañas con forma de control segmentado -->
+    <style name="TextAppearance.Zepyfy.Segment" parent="TextAppearance.Design.Tab">
+        <item name="android:textSize">13sp</item>
+        <item name="android:fontFamily">sans-serif-medium</item>
+        <item name="android:textAllCaps">false</item>
+        <item name="textAllCaps">false</item>
+        <item name="android:letterSpacing">0</item>
+    </style>
+
+    <!-- Cápsula de filtro: acento cuando está seleccionada, sin borde ni icono de marca -->
+    <style name="Widget.Zepyfy.Chip.Filter" parent="Widget.Material3.Chip.Filter">
+        <item name="android:textAppearance">@style/TextAppearance.Zepyfy.Subheadline</item>
+        <item name="android:textColor">@color/button_text_selector</item>
+        <item name="chipBackgroundColor">@color/button_background_selector</item>
+        <item name="chipStrokeWidth">0dp</item>
+        <item name="chipCornerRadius">18dp</item>
+        <item name="chipMinHeight">36dp</item>
+        <item name="chipStartPadding">10dp</item>
+        <item name="chipEndPadding">10dp</item>
+        <item name="checkedIconVisible">false</item>
+        <item name="chipIconVisible">false</item>
+    </style>
+
+    <!-- Esquinas redondeadas de portadas y fotos -->
+    <style name="ShapeAppearance.Zepyfy.Cover.Small" parent="">
+        <item name="cornerFamily">rounded</item>
+        <item name="cornerSize">6dp</item>
+    </style>
+
+    <style name="ShapeAppearance.Zepyfy.Cover.Medium" parent="">
+        <item name="cornerFamily">rounded</item>
+        <item name="cornerSize">10dp</item>
+    </style>
+
+    <style name="ShapeAppearance.Zepyfy.Cover.Large" parent="">
+        <item name="cornerFamily">rounded</item>
+        <item name="cornerSize">14dp</item>
+    </style>
+
+    <style name="ShapeAppearance.Zepyfy.Circle" parent="">
+        <item name="cornerFamily">rounded</item>
+        <item name="cornerSize">50%</item>
+    </style>
+
+</resources>

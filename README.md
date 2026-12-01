@@ -18,6 +18,7 @@ Cada persona conecta la app a **su propio proyecto de Firebase**, así que tu m�
 - **Reproductor completo**: gestos para cambiar de canción, repetir una o todas, aleatorio, letras y acceso directo al álbum y al artista.
 - **Cola de reproducción**: ver la cola, saltar a una canción, reordenar arrastrando, quitar deslizando y "reproducir a continuación".
 - **Aleatorio inteligente**: al activarlo se mantiene la canción actual y "reproducir a continuación" se respeta también en modo aleatorio.
+- **Favoritos**: marca álbumes y artistas con el corazón y fíltralos desde la biblioteca (álbumes / sencillos / favoritos y con foto / sin foto / favoritos).
 - **Playlists**: crear, renombrar, cambiar portada, borrar, añadir o quitar canciones (sin duplicados) y reordenar arrastrando.
 - **Recuerda la sesión**: la cola, la canción y el segundo exactos se restauran aunque Android cierre la app.
 - **Sin conexión**: los álbumes se pueden descargar para escucharlos sin red; además, todo lo que suena se guarda en una caché de 512 MB.
@@ -151,9 +152,9 @@ Los scripts lo crean automáticamente; esto es lo que espera la app si prefieres
 | `artistas` | array\<string\> | Ids de los documentos de artistas |
 | `artistas_nombres` | array\<string\> | Nombres de los artistas (mismo orden) |
 
-**`albums`**: `titulo` (string), `url_portada` (string), `artistas_principales` (array\<string\>, nombres).
+**`albums`**: `titulo` (string), `url_portada` (string), `artistas_principales` (array\<string\>, nombres), `favorito` (boolean, opcional; lo escribe la app).
 
-**`artistas`**: `nombre` (string), `url_fotoartista` (string, opcional).
+**`artistas`**: `nombre` (string), `url_fotoartista` (string, opcional), `favorito` (boolean, opcional; lo escribe la app).
 
 **`Playlist`**: `name` (string), `coverImageUrl` (string, opcional), `canciones` (array\<string\>, ids de canciones en orden).
 

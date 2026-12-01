@@ -9,5 +9,6 @@ data class Album(
     @get:Exclude val id: String = "",
     val titulo: String = "",
     val url_portada: String = "",
-    val artistas_principales: List<String> = emptyList()
+    val artistas_principales: List<String> = emptyList(),
+    val favorito: Boolean = false
 ) : Parcelable

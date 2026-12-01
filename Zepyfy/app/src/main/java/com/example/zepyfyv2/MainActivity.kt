@@ -16,6 +16,7 @@ import android.widget.ImageView
 import android.widget.SeekBar
 import android.widget.TextView
 import android.widget.Toast
+import androidx.activity.SystemBarStyle
 import androidx.activity.enableEdgeToEdge
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.appcompat.app.AlertDialog
@@ -78,7 +79,9 @@ class MainActivity : AppCompatActivity(), SongsFragment.OnSongInteractionListene
 
     override fun onCreate(savedInstanceState: Bundle?) {
         val signedIn = GoogleAuth.currentUser != null
-        enableEdgeToEdge()
+        // La app es siempre oscura: iconos claros en las barras del sistema aunque el móvil esté en modo claro
+        val systemBarStyle = SystemBarStyle.dark(android.graphics.Color.TRANSPARENT)
+        enableEdgeToEdge(statusBarStyle = systemBarStyle, navigationBarStyle = systemBarStyle)
         // Sin sesión no restauramos fragments: vamos directos a la pantalla de login
         super.onCreate(if (signedIn) savedInstanceState else null)
         if (!signedIn) {

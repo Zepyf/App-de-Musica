@@ -10,65 +10,67 @@
 
     <androidx.appcompat.widget.Toolbar
         android:id="@+id/toolbar"
-        android:layout_width="413dp"
-        android:layout_height="39dp"
-        app:layout_constraintTop_toTopOf="parent"
-        tools:layout_editor_absoluteX="-1dp" />
+        android:layout_width="match_parent"
+        android:layout_height="48dp"
+        app:layout_constraintTop_toTopOf="parent" />
 
     <View
         android:id="@+id/toolbar_divider"
         android:layout_width="match_parent"
-        android:layout_height="2dp"
-        android:background="@color/zepyfy_accent"
+        android:layout_height="0.5dp"
+        android:background="@color/zepyfy_separator"
         app:layout_constraintTop_toBottomOf="@id/toolbar" />
 
     <androidx.core.widget.NestedScrollView
         android:layout_width="match_parent"
         android:layout_height="0dp"
-        app:layout_constraintTop_toBottomOf="@+id/toolbar_divider"
-        app:layout_constraintBottom_toBottomOf="parent">
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintTop_toBottomOf="@+id/toolbar_divider">
 
         <androidx.constraintlayout.widget.ConstraintLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:paddingBottom="16dp">
 
-            <ImageView
+            <com.google.android.material.imageview.ShapeableImageView
                 android:id="@+id/albumDetailCoverImageView"
                 android:layout_width="0dp"
                 android:layout_height="0dp"
                 android:layout_marginStart="64dp"
                 android:layout_marginTop="16dp"
                 android:layout_marginEnd="64dp"
+                android:contentDescription="@string/album_cover"
                 android:scaleType="centerCrop"
                 app:layout_constraintDimensionRatio="1:1"
                 app:layout_constraintEnd_toEndOf="parent"
                 app:layout_constraintStart_toStartOf="parent"
                 app:layout_constraintTop_toTopOf="parent"
+                app:shapeAppearanceOverlay="@style/ShapeAppearance.Zepyfy.Cover.Medium"
                 tools:src="@tools:sample/avatars" />
 
             <TextView
                 android:id="@+id/albumDetailTitleTextView"
                 android:layout_width="0dp"
                 android:layout_height="wrap_content"
-                android:layout_marginTop="24dp"
+                android:layout_marginStart="24dp"
+                android:layout_marginTop="16dp"
+                android:layout_marginEnd="24dp"
                 android:gravity="center"
-                android:textAppearance="@style/TextAppearance.Material3.HeadlineMedium"
-                android:textColor="@color/white"
-                android:textStyle="bold"
-                app:layout_constraintEnd_toEndOf="@id/albumDetailCoverImageView"
-                app:layout_constraintStart_toStartOf="@id/albumDetailCoverImageView"
+                android:textAppearance="@style/TextAppearance.Zepyfy.Title2"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintStart_toStartOf="parent"
                 app:layout_constraintTop_toBottomOf="@id/albumDetailCoverImageView"
                 tools:text="Album Title" />
 
+            <!-- El artista va en el color de acento, como único detalle de color de la cabecera -->
             <TextView
                 android:id="@+id/albumDetailArtistTextView"
                 android:layout_width="0dp"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="4dp"
                 android:gravity="center"
-                android:textAppearance="@style/TextAppearance.Material3.TitleMedium"
-                android:textColor="@color/white"
+                android:textAppearance="@style/TextAppearance.Zepyfy.Body"
+                android:textColor="@color/zepyfy_accent"
                 app:layout_constraintEnd_toEndOf="@id/albumDetailTitleTextView"
                 app:layout_constraintStart_toStartOf="@id/albumDetailTitleTextView"
                 app:layout_constraintTop_toBottomOf="@id/albumDetailTitleTextView"
@@ -77,18 +79,18 @@
             <View
                 android:id="@+id/divider"
                 android:layout_width="0dp"
-                android:layout_height="1dp"
+                android:layout_height="0.5dp"
+                android:layout_marginStart="16dp"
                 android:layout_marginTop="24dp"
-                android:background="@color/zepyfy_accent"
-                app:layout_constraintEnd_toEndOf="@id/albumDetailCoverImageView"
-                app:layout_constraintStart_toStartOf="@id/albumDetailCoverImageView"
+                android:background="@color/zepyfy_separator"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintStart_toStartOf="parent"
                 app:layout_constraintTop_toBottomOf="@id/albumDetailArtistTextView" />
 
             <androidx.recyclerview.widget.RecyclerView
                 android:id="@+id/albumSongsRecyclerView"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_marginTop="16dp"
                 android:nestedScrollingEnabled="false"
                 app:layoutManager="androidx.recyclerview.widget.LinearLayoutManager"
                 app:layout_constraintTop_toBottomOf="@+id/divider"

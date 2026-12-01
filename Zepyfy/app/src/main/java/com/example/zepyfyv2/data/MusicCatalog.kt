@@ -99,16 +99,18 @@ object MusicCatalog {
 
     const val SONGS_COLLECTION = "canciones"
     const val PLAYLISTS_COLLECTION = "Playlist"
+    const val ALBUMS_COLLECTION = "albums"
+    const val ARTISTS_COLLECTION = "artistas"
 
     val songs: StateFlow<List<Song>?> = sessionCollection(SONGS_COLLECTION) { doc ->
         doc.toObject(Song::class.java)?.copy(id = doc.id)
     }.sortedState { it.titulo }
 
-    val albums: StateFlow<List<Album>?> = sessionCollection("albums") { doc ->
+    val albums: StateFlow<List<Album>?> = sessionCollection(ALBUMS_COLLECTION) { doc ->
         doc.toObject(Album::class.java)?.copy(id = doc.id)
     }.sortedState { it.titulo }
 
-    val artists: StateFlow<List<Artist>?> = sessionCollection("artistas") { doc ->
+    val artists: StateFlow<List<Artist>?> = sessionCollection(ARTISTS_COLLECTION) { doc ->
         doc.toObject(Artist::class.java)?.copy(id = doc.id)
     }.sortedState { it.nombre }
 

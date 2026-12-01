@@ -4,6 +4,8 @@ import android.os.Bundle
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
+import android.widget.TextView
+import androidx.core.view.isVisible
 import androidx.fragment.app.Fragment
 import androidx.navigation.fragment.findNavController
 import androidx.recyclerview.widget.GridLayoutManager
@@ -12,18 +14,22 @@ import com.example.zepyfyv2.adapters.AlbumAdapter
 import com.example.zepyfyv2.data.Album
 import com.example.zepyfyv2.data.MusicCatalog
 import com.example.zepyfyv2.data.Song
-import com.google.android.material.button.MaterialButton
+import com.google.android.material.chip.ChipGroup
 import kotlinx.coroutines.flow.combine
 
 class AlbumsFragment : Fragment(), SearchableFragment {
 
+    /** Qué se muestra: álbumes (más de una canción), sencillos (una) o los marcados como favoritos. */
+    private enum class Filter { ALBUMS, SINGLES, FAVORITES }
+
     private lateinit var albumsRecyclerView: RecyclerView
     private lateinit var albumAdapter: AlbumAdapter
-    private lateinit var filterAlbumsButton: MaterialButton
+    private lateinit var filterChipGroup: ChipGroup
+    private lateinit var emptyTextView: TextView
     private var allSongs = listOf<Song>()
     private var allAlbums = mapOf<String, Album>()
     private var currentQuery = ""
-    private var isAlbumsMode = true
+    private var filter = Filter.ALBUMS
 
     override fun onCreateView(
         inflater: LayoutInflater,
@@ -32,9 +38,10 @@ class AlbumsFragment : Fragment(), SearchableFragment {
     ): View? {
         val view = inflater.inflate(R.layout.fragment_albums, container, false)
         albumsRecyclerView = view.findViewById(R.id.albumsRecyclerView)
-        filterAlbumsButton = view.findViewById(R.id.filterAlbumsButton)
+        filterChipGroup = view.findViewById(R.id.filterChipGroup)
+        emptyTextView = view.findViewById(R.id.emptyTextView)
         setupRecyclerView()
-        setupFilterButton()
+        setupFilter()
         return view
     }
 
@@ -62,35 +69,46 @@ class AlbumsFragment : Fragment(), SearchableFragment {
         albumsRecyclerView.adapter = albumAdapter
     }
 
-    private fun setupFilterButton() {
-        filterAlbumsButton.setOnClickListener { 
-            isAlbumsMode = !isAlbumsMode
-            filterAlbumsButton.isChecked = isAlbumsMode
-            filterAlbumsButton.text = getString(if (isAlbumsMode) R.string.filter_albums else R.string.filter_singles)
+    private fun setupFilter() {
+        // Al recrearse la vista (p. ej. al volver de un álbum) se conserva el filtro elegido
+        filterChipGroup.check(
+            when (filter) {
+                Filter.ALBUMS -> R.id.filterAlbumsChip
+                Filter.SINGLES -> R.id.filterSinglesChip
+                Filter.FAVORITES -> R.id.filterFavoritesChip
+            }
+        )
+        filterChipGroup.setOnCheckedStateChangeListener { _, checkedIds ->
+            filter = when (checkedIds.firstOrNull()) {
+                R.id.filterSinglesChip -> Filter.SINGLES
+                R.id.filterFavoritesChip -> Filter.FAVORITES
+                else -> Filter.ALBUMS
+            }
             applyFilters()
         }
     }
 
     private fun applyFilters() {
-        // Group songs by album ID to get song counts
-        val songsByAlbum = allSongs.groupBy { it.album }
-
-        // Get a set of album IDs that match the filter (album vs single)
-        val filteredAlbumIds = if (isAlbumsMode) {
-            songsByAlbum.filter { it.value.size > 1 }.keys
-        } else {
-            songsByAlbum.filter { it.value.size == 1 }.keys
+        var displayAlbums = when (filter) {
+            Filter.FAVORITES -> allAlbums.values.filter { it.favorito }
+            else -> {
+                // Número de canciones de cada álbum: una sola = sencillo
+                val songCountByAlbum = allSongs.groupingBy { it.album }.eachCount()
+                val wantAlbums = filter == Filter.ALBUMS
+                allAlbums.values.filter { album ->
+                    val count = songCountByAlbum[album.id] ?: 0
+                    if (wantAlbums) count > 1 else count == 1
+                }
+            }
         }
 
-        // Get the actual album objects for the filtered IDs
-        var displayAlbums = allAlbums.values.filter { it.id in filteredAlbumIds }
-
-        // Apply search query to the title of the real albums
         if (currentQuery.isNotEmpty()) {
             displayAlbums = displayAlbums.filter { it.titulo.contains(currentQuery, ignoreCase = true) }
         }
-        
+
         albumAdapter.updateAlbums(displayAlbums.sortedBy { it.titulo })
+        // Explicar cómo se añaden favoritos cuando todavía no hay ninguno
+        emptyTextView.isVisible = filter == Filter.FAVORITES && displayAlbums.isEmpty() && currentQuery.isEmpty()
     }
 
     override fun search(query: String) {

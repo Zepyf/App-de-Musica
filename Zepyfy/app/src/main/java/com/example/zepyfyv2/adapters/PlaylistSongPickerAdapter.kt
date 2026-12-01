@@ -15,7 +15,7 @@ import com.example.zepyfyv2.data.Song
 /**
  * Lista de todas las canciones donde las que pertenecen a la playlist aparecen
  * "activadas" (mismo gris que la selección del resto de la app, vía
- * list_item_background_selector). Un toque alterna si la canción está o no.
+ * bg_list_item). Un toque alterna si la canción está o no.
  */
 class PlaylistSongPickerAdapter(
     private val onToggle: (song: Song, shouldBeInPlaylist: Boolean) -> Unit

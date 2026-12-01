@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Tirador de la parte superior del reproductor: indica que se puede cerrar deslizando -->
+<shape xmlns:android="http://schemas.android.com/apk/res/android"
+    android:shape="rectangle">
+    <size
+        android:width="36dp"
+        android:height="5dp" />
+    <corners android:radius="2.5dp" />
+    <solid android:color="@color/zepyfy_grabber" />
+</shape>

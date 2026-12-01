@@ -16,6 +16,14 @@
         android:title="@string/dialog_add_to_playlist"
         android:visible="false"
         app:showAsAction="ifRoom" />
+    <!-- Marcar el álbum o el artista como favorito (oculto al seleccionar canciones) -->
+    <item
+        android:id="@+id/action_toggle_favorite"
+        android:icon="@drawable/ic_favorite_border"
+        android:title="@string/action_add_favorite"
+        android:visible="false"
+        app:iconTint="@color/zepyfy_accent"
+        app:showAsAction="ifRoom" />
     <!-- Solo en álbumes: guardar para escuchar sin conexión -->
     <item
         android:id="@+id/action_toggle_download"
